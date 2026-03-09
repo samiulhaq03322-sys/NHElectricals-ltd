@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NH Electricals Ltd | Manchester Electrical Services</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --neon-accent: #ccff00; /* Cyber Lime */
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-gray: #b0b0b0;
+            --electric-glow: 0 0 10px rgba(204, 255, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(204, 255, 0, 0.15);
+            padding: 1rem 0;
+            transition: all 0.3s;
+            z-index: 2000;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 10px;
+            position: relative;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--neon-accent) !important;
+            text-shadow: var(--electric-glow);
+        }
+
+        /* Neon Buttons */
+        .btn-neon {
+            background: transparent;
+            border: 2px solid var(--neon-accent);
+            color: var(--neon-accent);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--electric-glow);
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-accent);
+            color: #000;
+            box-shadow: 0 0 35px var(--neon-accent);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Carousel Styling */
+        #heroCarousel {
+            height: 100vh;
+        }
+
+        .carousel-inner, .carousel-item {
+            height: 100vh;
+        }
+
+        .carousel-item {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Individual Backgrounds for Slides */
+        .slide-1 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&q=80&w=2070'); }
+        .slide-2 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1621905252507-b354bcadcabc?auto=format&fit=crop&q=80&w=2070'); }
+        .slide-3 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&q=80&w=2070'); }
+
+        .carousel-caption {
+            text-align: left;
+            left: 10%;
+            right: 10%;
+            bottom: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .carousel-caption h1 {
+            font-size: 4.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .carousel-caption .accent-text {
+            color: var(--neon-accent);
+            text-shadow: 2px 2px 15px rgba(204, 255, 0, 0.6);
+        }
+
+        /* Custom Carousel Controls */
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            filter: invert(86%) sepia(91%) saturate(1485%) hue-rotate(24deg) brightness(105%) contrast(106%);
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            background-color: var(--neon-accent);
+            height: 5px;
+            width: 50px;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--neon-accent);
+            transform: scaleX(0);
+            transition: 0.4s;
+            transform-origin: left;
+        }
+
+        .service-card:hover {
+            border-color: rgba(204, 255, 0, 0.3);
+            transform: translateY(-12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--neon-accent);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(204, 255, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .gallery-overlay span {
+            color: #000;
+            font-weight: 800;
+            font-family: 'Orbitron';
+            transform: translateY(20px);
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay span {
+            transform: translateY(0);
+        }
+
+        /* Reviews */
+        .review-card {
+            background: #222;
+            padding: 35px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .review-card::after {
+            content: "\f27b";
+            font-family: "bootstrap-icons";
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            color: rgba(204, 255, 0, 0.1);
+        }
+
+        /* Page Content Control */
+        .page-content {
+            display: none;
+            padding-top: 100px;
+            min-height: 85vh;
+        }
+
+        .page-active {
+            display: block;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: #080808;
+            border-top: 2px solid var(--neon-accent);
+            padding: 60px 0 30px;
+        }
+
+        .footer-logo span { color: var(--neon-accent); }
+
+        /* Contact Section */
+        .contact-info-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 12px;
+            border-right: 5px solid var(--neon-accent);
+        }
+
+        .form-control {
+            background: #252525;
+            border: 1px solid #333;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .form-control:focus {
+            background: #2a2a2a;
+            border-color: var(--neon-accent);
+            color: white;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.2);
+        }
+
+        .counter-box h2 {
+            font-size: 3.5rem;
+            color: var(--neon-accent);
+            font-weight: 700;
+        }
+
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            z-index: 1000;
+            background: var(--neon-accent);
+            border: none;
+            color: #000;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .carousel-caption h1 { font-size: 2.5rem; }
+            .carousel-caption { left: 5%; right: 5%; }
+            .page-content { padding-top: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="showPage('home')">
+                <i class="bi bi-bolt-fill me-2" style="color: var(--neon-accent)"></i>
+                <span class="text-white">NH</span><span style="color: var(--neon-accent)"> ELECTRICALS</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-grid-3x3-gap-fill" style="color: var(--neon-accent); font-size: 1.5rem;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('services')">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('gallery')">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('reviews')">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page Content -->
+    <div id="home" class="page-content page-active" style="padding-top: 0 !important;">
+        <!-- Hero Carousel Section -->
+        <section id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item slide-1 active">
+                    <div class="container h-100 position-relative">
+                        <div class="carousel-caption animate__animated animate__fadeInUp">
+                            <p class="text-uppercase tracking-widest mb-2" style="color: var(--neon-accent); letter-spacing: 4px;">Reliable & Professional</p>
+                            <h1 class="fw-bold">NH <span class="accent-text">Electricals</span> Ltd</h1>
+                            <h2 class="h3 text-light mb-4">Manchester's Premier Electrical Experts</h2>
+                            <p class="lead mb-5 text-gray col-md-8">Delivering safe and efficient electrical solutions for residential and commercial properties since 2009.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-neon" onclick="showPage('contact')">Book a Service</button>
+                                <button class="btn btn-outline-light px-4 py-2 fw-bold" onclick="showPage('services')">View Services</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item slide-2">
+                    <div class="container h-100 position-relative">
+                        <div class="carousel-caption">
+                            <p class="text-uppercase tracking-widest mb-2" style="color: var(--neon-accent); letter-spacing: 4px;">Future Ready</p>
+                            <h1 class="fw-bold">EV <span class="accent-text">Charging</span> Pro</h1>
+                            <h2 class="h3 text-light mb-4">Certified OZEV Installation Specialists</h2>
+                            <p class="lead mb-5 text-gray col-md-8">Upgrade your home or business with high-speed, smart electric vehicle charging infrastructure today.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-neon" onclick="showPage('contact')">Get a Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item slide-3">
+                    <div class="container h-100 position-relative">
+                        <div class="carousel-caption">
+                            <p class="text-uppercase tracking-widest mb-2" style="color: var(--neon-accent); letter-spacing: 4px;">24/7 Availability</p>
+                            <h1 class="fw-bold">Emergency <span class="accent-text">Rapid</span> Care</h1>
+                            <h2 class="h3 text-light mb-4">Fault Finding & Repairs Across Manchester</h2>
+                            <p class="lead mb-5 text-gray col-md-8">Electrical emergencies don't wait. Neither do we. Rapid response teams available for all urgent faults.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="tel:+447533202575" class="btn btn-neon">Call Emergency Team</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </section>
+
+        <!-- Feature Section (Cards) -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="service-card">
+                            <i class="bi bi-patch-check service-icon"></i>
+                            <h4 class="mb-3">NICEIC Certified</h4>
+                            <p class="text-secondary small">Fully insured and accredited workmanship that guarantees peace of mind.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-card">
+                            <i class="bi bi-lightning service-icon"></i>
+                            <h4 class="mb-3">Emergency Care</h4>
+                            <p class="text-secondary small">Rapid response for electrical faults and safety emergencies across Manchester.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-card">
+                            <i class="bi bi-piggy-bank service-icon"></i>
+                            <h4 class="mb-3">Fixed Pricing</h4>
+                            <p class="text-secondary small">No hidden fees. Upfront quotes that respect your budget every time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page Content -->
+    <div id="about" class="page-content">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <span class="text-uppercase fw-bold" style="color: var(--neon-accent)">Our History</span>
+                    <h2 class="display-5 fw-bold mb-4">Powering Manchester with Integrity</h2>
+                    <p class="text-light mb-4">NH Electricals Ltd is more than just a service provider; we are a dedicated team of experts committed to electrical excellence.</p>
+                    <p class="text-secondary mb-4">Based in the heart of Manchester, we specialize in everything from high-end domestic smart-lighting to heavy-duty commercial EV charging infrastructure. We pride ourselves on response times that set the industry standard.</p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 border border-secondary rounded">
+                                <h5 class="text-white mb-1">Safety First</h5>
+                                <p class="small text-secondary mb-0">100% compliance with BS 7671 standards.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border border-secondary rounded">
+                                <h5 class="text-white mb-1">Modern Tech</h5>
+                                <p class="small text-secondary mb-0">Latest testing and installation gear.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <div style="position: absolute; top: -20px; left: -20px; width: 100%; height: 100%; border: 2px solid var(--neon-accent); z-index: 1; border-radius: 12px;"></div>
+                        <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&q=80&w=1000" class="img-fluid rounded shadow-lg position-relative" style="z-index: 2;" alt="About Us">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row text-center py-5">
+                <div class="col-md-4 counter-box">
+                    <h2 class="counter" data-target="15">0</h2>
+                    <p class="text-uppercase small tracking-widest text-secondary">Years of Excellence</p>
+                </div>
+                <div class="col-md-4 counter-box">
+                    <h2 class="counter" data-target="2500">0</h2>
+                    <p class="text-uppercase small tracking-widest text-secondary">Satisfied Clients</p>
+                </div>
+                <div class="col-md-4 counter-box">
+                    <h2 class="counter" data-target="50">0</h2>
+                    <p class="text-uppercase small tracking-widest text-secondary">Expert Engineers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page Content -->
+    <div id="services" class="page-content">
+        <div class="container text-center mb-5">
+            <h2 class="display-6 fw-bold">Our <span style="color: var(--neon-accent)">Specialist</span> Services</h2>
+            <div class="mx-auto" style="width: 80px; height: 4px; background: var(--neon-accent); margin-top: 15px;"></div>
+        </div>
+        <div class="container">
+            <div id="services-grid" class="row g-4">
+                <!-- Data from Script below -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page Content -->
+    <div id="gallery" class="page-content">
+        <div class="container text-center mb-5">
+            <h2 class="display-6 fw-bold">Project <span style="color: var(--neon-accent)">Showcase</span></h2>
+            <p class="text-secondary">High-quality installations across Residential and Commercial sectors.</p>
+        </div>
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1590483736148-3c1a49681bc1?auto=format&fit=crop&q=80&w=800" alt="Electrical Work">
+                        <div class="gallery-overlay"><span>Industrial Wiring</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b354bcadcabc?auto=format&fit=crop&q=80&w=800" alt="EV Station">
+                        <div class="gallery-overlay"><span>EV Charger Pro</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1565151443833-29bf2ba5dd8d?auto=format&fit=crop&q=80&w=800" alt="Lighting">
+                        <div class="gallery-overlay"><span>Studio Lighting</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1454165833767-027ffea9e778?auto=format&fit=crop&q=80&w=800" alt="Panel">
+                        <div class="gallery-overlay"><span>Power Distribution</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=800" alt="Maintenance">
+                        <div class="gallery-overlay"><span>Diagnostics</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1558444479-c84826091ec2?auto=format&fit=crop&q=80&w=800" alt="Home">
+                        <div class="gallery-overlay"><span>Smart Home</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Page Content -->
+    <div id="reviews" class="page-content">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <h2 class="display-6 fw-bold">Client <span style="color: var(--neon-accent)">Testimonials</span></h2>
+                    <p class="text-secondary">We pride ourselves on maintaining a perfect 5.0 rating through transparency and skill.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-inline-block p-4 rounded bg-dark border border-secondary">
+                        <h2 class="mb-0 text-white">5.0 / 5.0</h2>
+                        <div class="my-2" style="color: var(--neon-accent)">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="small text-secondary mb-0">Based on 30+ Google Reviews</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="review-card h-100">
+                        <p class="mb-4">"Quickest response I've ever had from an electrician in Manchester. Fixed our flickering lights and installed new sockets in no time. Competitive pricing too!"</p>
+                        <h6 style="color: var(--neon-accent)">- James T.</h6>
+                        <small class="text-secondary">Home Owner</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="review-card h-100">
+                        <p class="mb-4">"NH Electricals did a stellar job with our EV charging point installation. Clean, professional, and took the time to explain the app setup. Highly recommend."</p>
+                        <h6 style="color: var(--neon-accent)">- Mike D.</h6>
+                        <small class="text-secondary">Business Manager</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="review-card h-100">
+                        <p class="mb-4">"Absolutely professional. They handled a full warehouse rewire for us without disrupting our daily operations. True experts in the field."</p>
+                        <h6 style="color: var(--neon-accent)">- Sarah L.</h6>
+                        <small class="text-secondary">Operations Director</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page Content -->
+    <div id="contact" class="page-content">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="contact-info-box h-100">
+                        <h3 class="fw-bold mb-4">Contact Details</h3>
+                        <div class="d-flex mb-4">
+                            <div class="me-3 p-2 bg-dark rounded border border-secondary">
+                                <i class="bi bi-geo-alt h4" style="color: var(--neon-accent)"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white">Office Location</h6>
+                                <p class="text-secondary mb-0">81 Langport Ave, Manchester M12 4NR, UK</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <div class="me-3 p-2 bg-dark rounded border border-secondary">
+                                <i class="bi bi-telephone h4" style="color: var(--neon-accent)"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white">Call Us Directly</h6>
+                                <p class="text-secondary mb-0">+44 7533 202575</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-5">
+                            <div class="me-3 p-2 bg-dark rounded border border-secondary">
+                                <i class="bi bi-calendar-event h4" style="color: var(--neon-accent)"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white">Opening Hours</h6>
+                                <p class="text-secondary mb-0">Daily: 8:00 AM – 10:00 PM</p>
+                            </div>
+                        </div>
+                        <a href="tel:+447533202575" class="btn btn-neon w-100 py-3">Instant Call</a>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-4 bg-dark rounded border border-secondary h-100">
+                        <h3 class="fw-bold mb-4">Request a Quote</h3>
+                        <form id="contactForm" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="small text-secondary mb-1">Full Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-secondary mb-1">Email Address</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="small text-secondary mb-1">Subject</label>
+                                <select class="form-control">
+                                    <option>EV Charger Installation</option>
+                                    <option>General Repair</option>
+                                    <option>Rewiring</option>
+                                    <option>Emergency Service</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="small text-secondary mb-1">Your Message</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-neon w-100">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Map Placeholder -->
+            <div class="mt-5 rounded-4 overflow-hidden border border-secondary" style="height: 350px; background: #050505; display: grid; place-items: center;">
+                <div class="text-center">
+                    <i class="bi bi-map-fill display-1 mb-3" style="color: var(--neon-accent); opacity: 0.3;"></i>
+                    <h5 class="text-secondary">Interactive Map Loading...</h5>
+                    <p class="text-muted small">81 Langport Ave, Manchester M12 4NR</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-4">
+                    <div class="footer-logo h3 fw-bold mb-4">NH <span>ELECTRICALS</span></div>
+                    <p class="text-secondary">Providing Manchester and the surrounding North West areas with professional, certified electrical services for over a decade.</p>
+                </div>
+                <div class="col-md-2 offset-md-1">
+                    <h6 class="text-white mb-4">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-secondary text-decoration-none mb-2 d-block" onclick="showPage('about')">Our Team</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none mb-2 d-block" onclick="showPage('services')">All Services</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none mb-2 d-block" onclick="showPage('reviews')">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="text-white mb-4">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-secondary text-decoration-none mb-2 d-block">Privacy Policy</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none mb-2 d-block">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white mb-4">Connect</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-dark btn-sm rounded-circle border-secondary"><i class="bi bi-facebook" style="color: var(--neon-accent)"></i></a>
+                        <a href="#" class="btn btn-dark btn-sm rounded-circle border-secondary"><i class="bi bi-twitter-x" style="color: var(--neon-accent)"></i></a>
+                        <a href="#" class="btn btn-dark btn-sm rounded-circle border-secondary"><i class="bi bi-instagram" style="color: var(--neon-accent)"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 pt-4 border-top border-secondary text-center">
+                <p class="text-secondary small mb-0">&copy; 2024 NH Electricals Ltd. Registered in England & Wales. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="rounded-circle"><i class="bi bi-chevron-up"></i></button>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Page Switching Logic
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('page-active'));
+            const target = document.getElementById(pageId);
+            target.classList.add('page-active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.innerText.toLowerCase().includes(pageId === 'home' ? 'home' : (pageId === 'contact' ? 'contact' : pageId))) {
+                    link.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'about') runCounters();
+            
+            // Auto-pause carousel if not on home page to save resources
+            const carousel = bootstrap.Carousel.getInstance(document.getElementById('heroCarousel'));
+            if (pageId !== 'home' && carousel) carousel.pause();
+            else if (carousel) carousel.cycle();
+
+            const navCollapse = document.getElementById('navbarNav');
+            if (bootstrap.Collapse.getInstance(navCollapse)) {
+                bootstrap.Collapse.getInstance(navCollapse).hide();
+            }
+        }
+
+        // Services Data
+        const services = [
+            { icon: 'bi-lightning-charge', title: 'Complete Rewiring', desc: 'Full property rewiring for modern safety and compliance.' },
+            { icon: 'bi-outlet', title: 'Sockets & Switches', desc: 'Expert installation of additional power points and modern fixtures.' },
+            { icon: 'bi-lightbulb-fill', title: 'Smart Lighting', desc: 'Energy-efficient LED solutions and automated lighting systems.' },
+            { icon: 'bi-ev-station-fill', title: 'EV Charging', desc: 'OZEV certified home and commercial vehicle charging stations.' },
+            { icon: 'bi-tools', title: 'Fault Finding', desc: 'Quick diagnosis and repair of electrical circuit failures.' },
+            { icon: 'bi-house-gear-fill', title: 'Kitchen Electrics', desc: 'Appliance installation and specialized kitchen circuit design.' },
+            { icon: 'bi-exclamation-octagon-fill', title: 'Emergency Repair', desc: 'Priority 24/7 service for dangerous electrical hazards.' },
+            { icon: 'bi-clipboard-check', title: 'Safety Testing', desc: 'EICR reports and rigorous safety inspections for landlords.' }
+        ];
+
+        const grid = document.getElementById('services-grid');
+        services.forEach(s => {
+            grid.innerHTML += `
+                <div class="col-lg-3 col-md-6 animate__animated animate__zoomIn">
+                    <div class="service-card text-center">
+                        <i class="bi ${s.icon} service-icon"></i>
+                        <h5 class="fw-bold mb-3">${s.title}</h5>
+                        <p class="small text-secondary mb-0">${s.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Counter Logic
+        function runCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const updateCount = () => {
+                    const inc = target / 50;
+                    if (count < target) {
+                        count += inc;
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 25);
+                    } else {
+                        counter.innerText = target + '+';
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // UI Helpers
+        window.onscroll = function() {
+            const btn = document.getElementById("backToTop");
+            if (window.scrollY > 400) btn.style.display = "block";
+            else btn.style.display = "none";
+        };
+
+        document.getElementById("backToTop").onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.getElementById('contactForm').onsubmit = function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = "Request Received! <i class='bi bi-check-lg'></i>";
+            btn.classList.add('btn-success');
+            btn.style.borderColor = "#198754";
+            setTimeout(() => {
+                btn.innerHTML = "Send Message";
+                btn.classList.remove('btn-success');
+                btn.style.borderColor = "";
+                this.reset();
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
